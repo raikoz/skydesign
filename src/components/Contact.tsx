@@ -66,7 +66,7 @@ const Contact = () => {
               </a>
 
               <a
-                href="tel:+919876543210"
+                href="tel:+91-7978904226"
                 className="flex items-center gap-4 p-4 rounded-xl border border-border/50 bg-card/50 hover:border-primary/50 transition-colors group"
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -74,7 +74,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
-                  <p className="font-medium">+91 98765 43210</p>
+                  <p className="font-medium">+91-7978904226</p>
                 </div>
                 <ArrowUpRight className="w-5 h-5 ml-auto text-muted-foreground group-hover:text-primary transition-colors" />
               </a>
