@@ -21,10 +21,20 @@ const ElevenLabsWidget = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <>
+      <style>{`
+        elevenlabs-convai {
+          position: fixed !important;
+          bottom: 24px !important;
+          right: 24px !important;
+          top: auto !important;
+          left: auto !important;
+          z-index: 9999 !important;
+        }
+      `}</style>
       {/* @ts-ignore - ElevenLabs custom element */}
       <elevenlabs-convai agent-id="agent_1501k9whw5s3esa8ae7gckkpybyn"></elevenlabs-convai>
-    </div>
+    </>
   );
 };
 
