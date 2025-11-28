@@ -4,6 +4,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+type Currency = "INR" | "USD" | "EUR" | "GBP";
+
+const currencyRates: Record<Currency, number> = {
+  INR: 1,
+  USD: 0.012,
+  EUR: 0.011,
+  GBP: 0.0095,
+};
+
+const currencySymbols: Record<Currency, string> = {
+  INR: "₹",
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+};
 
 const serviceCategories = [
   {
@@ -71,6 +94,7 @@ const serviceCategories = [
 const ServiceConfigurator = () => {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [expandedCategory, setExpandedCategory] = useState<string | null>("design");
+  const [currency, setCurrency] = useState<Currency>("INR");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -131,11 +155,13 @@ const ServiceConfigurator = () => {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-IN", {
+    const convertedPrice = price * currencyRates[currency];
+    const locale = currency === "INR" ? "en-IN" : "en-US";
+    return new Intl.NumberFormat(locale, {
       style: "currency",
-      currency: "INR",
+      currency: currency,
       maximumFractionDigits: 0,
-    }).format(price);
+    }).format(convertedPrice);
   };
 
   return (
@@ -151,10 +177,26 @@ const ServiceConfigurator = () => {
             <br />
             <span className="text-gradient">Custom Solution</span>
           </h2>
-          <p className="body-lg max-w-2xl mx-auto">
+          <p className="body-lg max-w-2xl mx-auto mb-6">
             Select the services you need and get an instant estimate. Our team will reach out with a
             detailed proposal.
           </p>
+          
+          {/* Currency Selector */}
+          <div className="flex items-center justify-center gap-3">
+            <span className="text-sm text-muted-foreground">Currency:</span>
+            <Select value={currency} onValueChange={(value: Currency) => setCurrency(value)}>
+              <SelectTrigger className="w-32 bg-card/50 border-border/50">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="INR">🇮🇳 INR (₹)</SelectItem>
+                <SelectItem value="USD">🇺🇸 USD ($)</SelectItem>
+                <SelectItem value="EUR">🇪🇺 EUR (€)</SelectItem>
+                <SelectItem value="GBP">🇬🇧 GBP (£)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
