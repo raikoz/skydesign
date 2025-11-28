@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import skyLogo from "@/assets/sky-logo.png";
+import sdsLogo from "@/assets/sds-logo.png";
 
 const navLinks = [
   { name: "Services", href: "#services" },
@@ -36,13 +36,12 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3 group">
+          <a href="/" className="flex items-center group">
             <img
-              src={skyLogo}
+              src={sdsLogo}
               alt="Sky Design Studio"
-              className="h-9 w-9 object-contain group-hover:scale-110 transition-transform"
+              className="h-12 w-auto object-contain group-hover:scale-105 transition-transform"
             />
-            <span className="font-bold font-display text-lg hidden sm:block">SKY</span>
           </a>
 
           {/* Desktop nav */}
