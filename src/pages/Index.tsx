@@ -8,7 +8,6 @@ import ServiceConfigurator from "@/components/ServiceConfigurator";
 import Stats from "@/components/Stats";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import ElevenLabsWidget from "@/components/ElevenLabsWidget";
 
 const Index = () => {
   return (
@@ -23,7 +22,6 @@ const Index = () => {
       <Stats />
       <Contact />
       <Footer />
-      <ElevenLabsWidget />
     </main>
   );
 };

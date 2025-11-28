@@ -57,8 +57,6 @@ const Navbar = () => {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
               </button>
             ))}
-            {/* @ts-ignore - ElevenLabs custom element */}
-            <elevenlabs-convai agent-id="agent_1501k9whw5s3esa8ae7gckkpybyn"></elevenlabs-convai>
             <Button
               onClick={() => scrollToSection("#contact")}
               size="sm"
