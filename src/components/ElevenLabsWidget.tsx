@@ -20,22 +20,8 @@ const ElevenLabsWidget = () => {
     };
   }, []);
 
-  return (
-    <>
-      <style>{`
-        elevenlabs-convai {
-          position: fixed !important;
-          bottom: 24px !important;
-          right: 24px !important;
-          top: auto !important;
-          left: auto !important;
-          z-index: 9999 !important;
-        }
-      `}</style>
-      {/* @ts-ignore - ElevenLabs custom element */}
-      <elevenlabs-convai agent-id="agent_1501k9whw5s3esa8ae7gckkpybyn"></elevenlabs-convai>
-    </>
-  );
+  // Just loads the script, widget is rendered inline in Hero
+  return null;
 };
 
 export default ElevenLabsWidget;
