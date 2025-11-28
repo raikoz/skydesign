@@ -55,7 +55,7 @@ const Hero = () => {
         </div>
 
         {/* CTA */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center opacity-0 animate-fade-up stagger-5">
+        <div className="flex flex-col sm:flex-row gap-4 items-start opacity-0 animate-fade-up stagger-5">
           <Button
             onClick={scrollToServices}
             size="lg"
@@ -64,8 +64,6 @@ const Hero = () => {
             <span className="mr-2">Explore Services</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </Button>
-          {/* @ts-ignore - ElevenLabs custom element */}
-          <elevenlabs-convai agent-id="agent_1501k9whw5s3esa8ae7gckkpybyn"></elevenlabs-convai>
           <Button
             variant="outline"
             size="lg"
