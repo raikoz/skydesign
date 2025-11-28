@@ -1,13 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import CustomCursor from "@/components/CustomCursor";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import Approach from "@/components/Approach";
+import Services from "@/components/Services";
+import ServiceConfigurator from "@/components/ServiceConfigurator";
+import Stats from "@/components/Stats";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <main className="min-h-screen bg-background text-foreground">
+      <CustomCursor />
+      <Navbar />
+      <Hero />
+      <Marquee />
+      <Approach />
+      <Services />
+      <ServiceConfigurator />
+      <Stats />
+      <Contact />
+      <Footer />
+    </main>
   );
 };
 
