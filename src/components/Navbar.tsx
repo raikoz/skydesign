@@ -6,6 +6,7 @@ import sdsLogo from "@/assets/sds-logo.png";
 const navLinks = [
   { name: "Services", href: "#services" },
   { name: "Configure", href: "#configurator" },
+  { name: "Discovery", href: "/discovery", isPage: true },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -47,14 +48,25 @@ const Navbar = () => {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-              </button>
+              link.isPage ? (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+                </a>
+              ) : (
+                <button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.href)}
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+                </button>
+              )
             ))}
             <Button
               onClick={() => scrollToSection("#contact")}
@@ -80,13 +92,23 @@ const Navbar = () => {
         <div className="md:hidden absolute top-20 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 p-6 animate-fade-in">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                className="text-lg font-medium py-2 text-left hover:text-primary transition-colors"
-              >
-                {link.name}
-              </button>
+              link.isPage ? (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-lg font-medium py-2 text-left hover:text-primary transition-colors"
+                >
+                  {link.name}
+                </a>
+              ) : (
+                <button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.href)}
+                  className="text-lg font-medium py-2 text-left hover:text-primary transition-colors"
+                >
+                  {link.name}
+                </button>
+              )
             ))}
             <Button
               onClick={() => scrollToSection("#contact")}
