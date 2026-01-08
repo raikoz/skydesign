@@ -12,7 +12,9 @@ import {
   Sparkles,
   ChevronRight 
 } from "lucide-react";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
+// Prices stored as [minINR, maxINR] for conversion
 const services = [
   {
     id: "graphic-design",
@@ -20,10 +22,10 @@ const services = [
     title: "Graphic Design",
     subtitle: "Brand Identity & Marketing",
     items: [
-      { name: "Logo Design", price: "₹8,000 - ₹25,000" },
-      { name: "Complete Brand Package", price: "₹20,000 - ₹60,000" },
-      { name: "Brochure/Flyer Design", price: "₹3,000 - ₹8,000" },
-      { name: "Packaging Design", price: "₹12,000 - ₹40,000" },
+      { name: "Logo Design", priceRange: [8000, 25000] },
+      { name: "Complete Brand Package", priceRange: [20000, 60000] },
+      { name: "Brochure/Flyer Design", priceRange: [3000, 8000] },
+      { name: "Packaging Design", priceRange: [12000, 40000] },
     ],
   },
   {
@@ -32,10 +34,10 @@ const services = [
     title: "Video Production",
     subtitle: "Motion Graphics & Promo",
     items: [
-      { name: "Promotional Video (30-60 sec)", price: "₹15,000 - ₹35,000" },
-      { name: "Product Demo Video", price: "₹20,000 - ₹40,000" },
-      { name: "Logo Animation", price: "₹5,000 - ₹15,000" },
-      { name: "Explainer Video (60-90 sec)", price: "₹32,000 - ₹64,000" },
+      { name: "Promotional Video (30-60 sec)", priceRange: [15000, 35000] },
+      { name: "Product Demo Video", priceRange: [20000, 40000] },
+      { name: "Logo Animation", priceRange: [5000, 15000] },
+      { name: "Explainer Video (60-90 sec)", priceRange: [32000, 64000] },
     ],
   },
   {
@@ -44,10 +46,10 @@ const services = [
     title: "Content Services",
     subtitle: "Writing & Strategy",
     items: [
-      { name: "Website Content (per page)", price: "₹1,500 - ₹3,000" },
-      { name: "Blog Writing (per article)", price: "₹1,000 - ₹2,500" },
-      { name: "SEO Content Package", price: "₹15,000 - ₹30,000/mo" },
-      { name: "Content Strategy", price: "₹20,000 - ₹50,000" },
+      { name: "Website Content (per page)", priceRange: [1500, 3000] },
+      { name: "Blog Writing (per article)", priceRange: [1000, 2500] },
+      { name: "SEO Content Package", priceRange: [15000, 30000], suffix: "/mo" },
+      { name: "Content Strategy", priceRange: [20000, 50000] },
     ],
   },
   {
@@ -56,10 +58,10 @@ const services = [
     title: "Social Media",
     subtitle: "Design & Management",
     items: [
-      { name: "Post Designs (10 posts)", price: "₹5,000 - ₹12,000" },
-      { name: "Social Media Branding Kit", price: "₹15,000 - ₹35,000" },
-      { name: "Basic Management (2 platforms)", price: "₹12,000 - ₹20,000/mo" },
-      { name: "Premium Management (4+ platforms)", price: "₹35,000 - ₹60,000/mo" },
+      { name: "Post Designs (10 posts)", priceRange: [5000, 12000] },
+      { name: "Social Media Branding Kit", priceRange: [15000, 35000] },
+      { name: "Basic Management (2 platforms)", priceRange: [12000, 20000], suffix: "/mo" },
+      { name: "Premium Management (4+ platforms)", priceRange: [35000, 60000], suffix: "/mo" },
     ],
   },
   {
@@ -68,10 +70,10 @@ const services = [
     title: "UI/UX Design",
     subtitle: "Web & Mobile Apps",
     items: [
-      { name: "Website UI/UX (Basic)", price: "₹15,000 - ₹30,000" },
-      { name: "Website UI/UX (Premium)", price: "₹60,000 - ₹1,20,000" },
-      { name: "Mobile App UI/UX", price: "₹25,000 - ₹2,00,000" },
-      { name: "Dashboard Design", price: "₹40,000 - ₹80,000" },
+      { name: "Website UI/UX (Basic)", priceRange: [15000, 30000] },
+      { name: "Website UI/UX (Premium)", priceRange: [60000, 120000] },
+      { name: "Mobile App UI/UX", priceRange: [25000, 200000] },
+      { name: "Dashboard Design", priceRange: [40000, 80000] },
     ],
   },
   {
@@ -80,10 +82,10 @@ const services = [
     title: "Web Design",
     subtitle: "Development & E-commerce",
     items: [
-      { name: "Static Business Website", price: "₹25,000 - ₹45,000" },
-      { name: "WordPress Website", price: "₹35,000 - ₹65,000" },
-      { name: "Corporate Website", price: "₹65,000 - ₹1,25,000" },
-      { name: "E-commerce Website", price: "₹85,000 - ₹1,50,000" },
+      { name: "Static Business Website", priceRange: [25000, 45000] },
+      { name: "WordPress Website", priceRange: [35000, 65000] },
+      { name: "Corporate Website", priceRange: [65000, 125000] },
+      { name: "E-commerce Website", priceRange: [85000, 150000] },
     ],
   },
   {
@@ -92,10 +94,10 @@ const services = [
     title: "Web Applications",
     subtitle: "Custom Development",
     items: [
-      { name: "Basic Web App", price: "₹75,000 - ₹1,50,000" },
-      { name: "Standard Web App", price: "₹1,20,000 - ₹2,80,000" },
-      { name: "Enterprise Web App", price: "₹2,80,000 - ₹6,40,000" },
-      { name: "SaaS Platform Design", price: "₹80,000 - ₹1,50,000" },
+      { name: "Basic Web App", priceRange: [75000, 150000] },
+      { name: "Standard Web App", priceRange: [120000, 280000] },
+      { name: "Enterprise Web App", priceRange: [280000, 640000] },
+      { name: "SaaS Platform Design", priceRange: [80000, 150000] },
     ],
   },
   {
@@ -104,10 +106,10 @@ const services = [
     title: "AI Chatbots",
     subtitle: "SKYE AI Wing",
     items: [
-      { name: "Basic Chatbot", price: "₹25,000 - ₹50,000" },
-      { name: "AI-Powered Chatbot", price: "₹40,000 - ₹1,00,000" },
-      { name: "Enterprise AI Assistant", price: "₹1,00,000 - ₹2,40,000" },
-      { name: "Custom AI Model Training", price: "Custom Quote" },
+      { name: "Basic Chatbot", priceRange: [25000, 50000] },
+      { name: "AI-Powered Chatbot", priceRange: [40000, 100000] },
+      { name: "Enterprise AI Assistant", priceRange: [100000, 240000] },
+      { name: "Custom AI Model Training", priceRange: null },
     ],
   },
   {
@@ -116,18 +118,26 @@ const services = [
     title: "Process Automation",
     subtitle: "AI-Powered Workflows",
     items: [
-      { name: "Basic Automation", price: "₹30,000 - ₹75,000" },
-      { name: "Advanced Automation", price: "₹60,000 - ₹1,20,000" },
-      { name: "Enterprise Automation", price: "₹1,20,000 - ₹3,20,000" },
-      { name: "Predictive Analytics", price: "Custom Quote" },
+      { name: "Basic Automation", priceRange: [30000, 75000] },
+      { name: "Advanced Automation", priceRange: [60000, 120000] },
+      { name: "Enterprise Automation", priceRange: [120000, 320000] },
+      { name: "Predictive Analytics", priceRange: null },
     ],
   },
 ];
 
 const Services = () => {
   const [activeService, setActiveService] = useState(services[0].id);
+  const { formatPrice } = useCurrency();
 
   const active = services.find((s) => s.id === activeService)!;
+
+  const formatPriceRange = (item: { priceRange: number[] | null; suffix?: string }) => {
+    if (!item.priceRange) return "Custom Quote";
+    const [min, max] = item.priceRange;
+    const suffix = item.suffix || "";
+    return `${formatPrice(min)} - ${formatPrice(max)}${suffix}`;
+  };
 
   return (
     <section id="services" className="section-padding">
@@ -200,7 +210,7 @@ const Services = () => {
                     className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-border/30 hover:border-primary/30 transition-colors"
                   >
                     <span className="font-medium">{item.name}</span>
-                    <span className="text-primary font-semibold">{item.price}</span>
+                    <span className="text-primary font-semibold">{formatPriceRange(item)}</span>
                   </div>
                 ))}
               </div>

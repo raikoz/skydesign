@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import CurrencySelector from "@/components/CurrencySelector";
 import sdsLogo from "@/assets/sds-logo.png";
 
 const navLinks = [
@@ -63,6 +64,7 @@ const Navbar = () => {
             >
               Start a Project
             </Button>
+            <CurrencySelector />
           </div>
 
           {/* Mobile menu button */}
@@ -94,6 +96,9 @@ const Navbar = () => {
             >
               Start a Project
             </Button>
+            <div className="mt-4 flex justify-center">
+              <CurrencySelector />
+            </div>
           </div>
         </div>
       )}
