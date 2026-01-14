@@ -29,8 +29,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailResponse = await resend.emails.send({
       from: "Sky Design Studio <onboarding@resend.dev>",
-      to: ["manish.rath5240@gmail.com"],
-      subject: `Contact Form: ${subject}`,
+      to: ["helloskydesign@gmail.com"],
+      cc: ["manish.rath5240@gmail.com"],
+      subject: `Contact Form: ${subject || 'No Subject'}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${name}</p>
