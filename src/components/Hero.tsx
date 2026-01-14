@@ -1,4 +1,4 @@
-import { MapPin, Globe, Palette, ArrowDown } from "lucide-react";
+import { MapPin, Globe, Palette, ArrowDown, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Hero = () => {
@@ -71,6 +71,20 @@ const Hero = () => {
             onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
           >
             Start a Project
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 px-8 py-6 text-base font-medium rounded-full"
+          >
+            <a
+              href="https://www.instagram.com/helloskydesign/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Instagram className="w-5 h-5 mr-2" />
+              @helloskydesign
+            </a>
           </Button>
         </div>
       </div>
