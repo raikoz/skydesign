@@ -27,18 +27,26 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Sending contact form email:", { name, email, subject });
 
+    // Note: Until domain is verified at resend.com/domains, emails can only be sent to the verified account email
+    // Once skydesignstudio.in is verified, update 'from' to use your domain and 'to' can be any address
     const emailResponse = await resend.emails.send({
       from: "Sky Design Studio <onboarding@resend.dev>",
       to: ["helloskydesign@gmail.com"],
-      cc: ["manish.rath5240@gmail.com"],
-      subject: `Contact Form: ${subject || 'No Subject'}`,
+      subject: `Sky Design: ${subject || 'New Inquiry'}`,
       html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #7c3aed; border-bottom: 2px solid #7c3aed; padding-bottom: 10px;">New Inquiry from Website</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Subject:</strong> ${subject || 'General Inquiry'}</p>
+          <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 20px 0;" />
+          <p><strong>Message:</strong></p>
+          <div style="background: #f9f9f9; padding: 15px; border-radius: 8px;">
+            ${message.replace(/\n/g, '<br>')}
+          </div>
+          <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 20px 0;" />
+          <p style="color: #666; font-size: 12px;">This email was sent from the Sky Design Studio website contact form.</p>
+        </div>
       `,
       reply_to: email,
     });
