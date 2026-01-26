@@ -27,11 +27,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Sending contact form email:", { name, email, subject });
 
-    // Note: Until domain is verified at resend.com/domains, emails can only be sent to the verified account email
-    // Once skydesignstudio.in is verified, update 'from' to use your domain and 'to' can be any address
     const emailResponse = await resend.emails.send({
       from: "Sky Design Studio <onboarding@resend.dev>",
-      to: ["helloskydesign@gmail.com"],
+      to: ["manish.rath5240@gmail.com"],
       subject: `Sky Design: ${subject || 'New Inquiry'}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
