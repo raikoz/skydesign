@@ -110,7 +110,7 @@ const ServiceConfigurator = () => {
     return names;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (selectedServices.length === 0) {
       toast({
@@ -126,10 +126,58 @@ const ServiceConfigurator = () => {
       });
       return;
     }
-    toast({
-      title: "Quote Request Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
+
+    try {
+      const selectedServicesList = getSelectedServiceNames().join(", ");
+      const total = calculateTotal();
+      
+      const emailContent = {
+        name: formData.name,
+        email: formData.email,
+        subject: `Quote Request: ${selectedServicesList.substring(0, 50)}...`,
+        message: `
+Company: ${formData.company || "Not provided"}
+
+Selected Services:
+${getSelectedServiceNames().map(name => `• ${name}`).join("\n")}
+
+Estimated Total: ${formatPrice(total)}
+
+Additional Message:
+${formData.message || "No additional message provided"}
+        `.trim()
+      };
+
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(emailContent)
+      });
+
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(responseData.error || "Failed to send quote request");
+      }
+
+      toast({
+        title: "Quote Request Sent!",
+        description: "We'll get back to you within 24 hours.",
+      });
+
+      setFormData({ name: "", email: "", company: "", message: "" });
+      setSelectedServices([]);
+    } catch (error) {
+      console.error("Error sending quote request:", error);
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to send request. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
