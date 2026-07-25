@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CurrencySelector from "@/components/CurrencySelector";
@@ -7,12 +8,16 @@ import sdsLogo from "@/assets/sds-logo.png";
 const navLinks = [
   { name: "Services", href: "#services" },
   { name: "Configure", href: "#configurator" },
+  { name: "Clients", href: "/clients" },
+  { name: "Insights", href: "/blog" },
   { name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,17 +27,31 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
+  const handleNavigation = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
+
+    if (href.startsWith("#")) {
+      if (location.pathname !== "/") {
+        navigate("/");
+        // Wait for navigation to complete then scroll
+        setTimeout(() => {
+          const element = document.querySelector(href);
+          element?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      } else {
+        const element = document.querySelector(href);
+        element?.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      navigate(href);
+      window.scrollTo(0, 0);
+    }
   };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-xl border-b border-border/50" : ""
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-background/80 backdrop-blur-xl border-b border-border/50" : ""
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="flex items-center justify-between h-20">
@@ -50,7 +69,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <button
                 key={link.name}
-                onClick={() => scrollToSection(link.href)}
+                onClick={() => handleNavigation(link.href)}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
               >
                 {link.name}
@@ -58,7 +77,7 @@ const Navbar = () => {
               </button>
             ))}
             <Button
-              onClick={() => scrollToSection("#contact")}
+              onClick={() => handleNavigation("#contact")}
               size="sm"
               className="bg-foreground text-background hover:bg-primary hover:text-foreground transition-colors rounded-full px-6"
             >
@@ -84,14 +103,14 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <button
                 key={link.name}
-                onClick={() => scrollToSection(link.href)}
+                onClick={() => handleNavigation(link.href)}
                 className="text-lg font-medium py-2 text-left hover:text-primary transition-colors"
               >
                 {link.name}
               </button>
             ))}
             <Button
-              onClick={() => scrollToSection("#contact")}
+              onClick={() => handleNavigation("#contact")}
               className="w-full bg-foreground text-background hover:bg-primary hover:text-foreground mt-4 rounded-full"
             >
               Start a Project
