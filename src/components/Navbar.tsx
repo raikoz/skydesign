@@ -6,6 +6,7 @@ import CurrencySelector from "@/components/CurrencySelector";
 import sdsLogo from "@/assets/sds-logo.png";
 
 const navLinks = [
+  { name: "Work", href: "#work" },
   { name: "Services", href: "#services" },
   { name: "Configure", href: "#configurator" },
   { name: "Clients", href: "/clients" },
@@ -89,7 +90,9 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-10 h-10 flex items-center justify-center"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

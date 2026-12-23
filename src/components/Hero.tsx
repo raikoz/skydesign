@@ -1,10 +1,9 @@
-import { MapPin, Globe, Palette, Instagram } from "lucide-react";
+import { MapPin, Globe, Palette, Instagram, ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Hero = () => {
-
-  const scrollToServices = () => {
-    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
 
@@ -57,11 +56,28 @@ const Hero = () => {
         </div>
 
         {/* CTA */}
-        <div className="flex flex-col sm:flex-row gap-8 items-center justify-start opacity-0 animate-fade-up stagger-5">
+        <div className="flex flex-wrap gap-4 items-center justify-start opacity-0 animate-fade-up stagger-5">
+          <Button
+            onClick={() => scrollToSection("work")}
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 px-8 h-12 text-base font-medium rounded-full flex-shrink-0 group"
+          >
+            Explore Our Work
+            <ArrowDownRight className="w-5 h-5 ml-2 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
+          </Button>
+          <Button
+            onClick={() => scrollToSection("contact")}
+            variant="outline"
+            size="lg"
+            className="border-border/70 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300 px-7 h-12 text-base font-medium rounded-full flex-shrink-0"
+          >
+            Start a Project
+          </Button>
           <Button
             asChild
+            variant="ghost"
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 px-8 h-12 text-base font-medium rounded-full flex-shrink-0"
+            className="text-muted-foreground hover:text-foreground transition-all duration-300 px-5 h-12 text-base font-medium rounded-full flex-shrink-0"
           >
             <a
               href="https://www.instagram.com/helloskydesign/"

@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react";
+import { Link } from "react-router-dom";
 import skyLogo from "@/assets/sky-logo.png";
 
 const Footer = () => {
@@ -19,10 +20,20 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} Sky Design Studio. All rights reserved.
-          </p>
+          {/* Copyright & Studio Links */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
+            <p>© {new Date().getFullYear()} Sky Design Studio. All rights reserved.</p>
+            <span className="text-border">•</span>
+            <Link to="/clients" className="hover:text-primary transition-colors">
+              Clients
+            </Link>
+            <Link to="/blog" className="hover:text-primary transition-colors">
+              Insights
+            </Link>
+            <Link to="/admin" className="hover:text-primary transition-colors">
+              Studio Admin
+            </Link>
+          </div>
 
           {/* Back to top */}
           <button

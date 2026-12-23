@@ -159,10 +159,12 @@ const Services = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Service tabs */}
-          <div className="lg:col-span-5 space-y-2">
+          <div className="lg:col-span-5 space-y-2" role="tablist" aria-label="Service categories">
             {services.map((service) => (
               <button
                 key={service.id}
+                role="tab"
+                aria-selected={activeService === service.id}
                 onClick={() => setActiveService(service.id)}
                 className={`w-full text-left p-4 rounded-xl border transition-all duration-300 group flex items-center gap-4 ${
                   activeService === service.id

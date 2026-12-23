@@ -77,7 +77,7 @@ const Contact = () => {
           {/* Contact info */}
           <div className="space-y-8">
             <div className="space-y-6">
-              <a href="mailto:hello@skydesignstudio.in" className="flex items-center gap-4 p-4 rounded-xl border border-border/50 bg-card/50 hover:border-primary/50 transition-colors group">
+              <a href="mailto:helloskydesign@gmail.com" className="flex items-center gap-4 p-4 rounded-xl border border-border/50 bg-card/50 hover:border-primary/50 transition-colors group">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
@@ -114,10 +114,10 @@ const Contact = () => {
             <div className="pt-6 border-t border-border/50">
               <p className="text-sm text-muted-foreground mb-4">Follow us</p>
               <div className="flex gap-3">
-                <a href="https://www.linkedin.com/company/sky-design-studio" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl border border-border/50 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors">
+                <a href="https://www.linkedin.com/company/sky-design-studio" target="_blank" rel="noopener noreferrer" aria-label="Sky Design Studio on LinkedIn" className="w-12 h-12 rounded-xl border border-border/50 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors">
                   <Linkedin className="w-5 h-5" />
                 </a>
-                <a href="#" className="w-12 h-12 rounded-xl border border-border/50 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors">
+                <a href="https://www.instagram.com/helloskydesign/" target="_blank" rel="noopener noreferrer" aria-label="Sky Design Studio on Instagram" className="w-12 h-12 rounded-xl border border-border/50 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
               </div>

@@ -80,7 +80,29 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    cursor: none;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-slide-in,
+    .animate-scale-in,
+    .animate-float,
+    .animate-pulse-glow,
+    .animate-marquee,
+    .animate-marquee-reverse {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   ::selection {

@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Approach from "@/components/Approach";
+import SelectedWorks from "@/components/SelectedWorks";
 import Services from "@/components/Services";
 import ServiceConfigurator from "@/components/ServiceConfigurator";
 import Stats from "@/components/Stats";
@@ -18,6 +19,7 @@ const Index = () => {
       <Hero />
       <Marquee />
       <Approach />
+      <SelectedWorks />
       <Services />
       <ServiceConfigurator />
       <Stats />
